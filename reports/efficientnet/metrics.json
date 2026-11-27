@@ -1,0 +1,284 @@
+{
+    "model_name": "efficientnet",
+    "model_info": {
+        "name": "EfficientNet-B0",
+        "architecture": "torchvision.efficientnet_b0",
+        "parameters": "Approximately 4.01 million with binary head",
+        "input_size": 224,
+        "input_channels": 3,
+        "num_classes": 2,
+        "pretrained_dataset": "ImageNet-1K",
+        "pretrained_weights": "IMAGENET1K_V1"
+    },
+    "training_configuration": {
+        "epochs": 10,
+        "batch_size": 4,
+        "learning_rate": 0.0001,
+        "weight_decay": 0.0001,
+        "gradient_accumulation_steps": 4,
+        "num_workers": 0,
+        "early_stopping_patience": 4
+    },
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "mixed_precision_training": true,
+    "validation_precision": "FP32",
+    "training_time_seconds": 4397.2044272,
+    "peak_gpu_memory_gb": 0.25998878479003906,
+    "best_metrics": {
+        "accuracy": 0.8714285714285714,
+        "precision": 0.8601108033240997,
+        "recall": 0.8871428571428571,
+        "f1_score": 0.8734177215189873,
+        "confusion_matrix": [
+            [
+                1198,
+                202
+            ],
+            [
+                158,
+                1242
+            ]
+        ],
+        "loss": 0.3249903077658798
+    },
+    "best_checkpoint": "D:\\AI_Image_Detector\\artifacts\\efficientnet\\best_model.pth",
+    "latest_resumable_checkpoint": "D:\\AI_Image_Detector\\artifacts\\efficientnet\\latest_checkpoint.pth",
+    "completed_epochs": 6,
+    "history": [
+        {
+            "epoch": 1,
+            "train": {
+                "accuracy": 0.7424398761806492,
+                "precision": 0.7469684721099434,
+                "recall": 0.7333333333333333,
+                "f1_score": 0.7400881057268722,
+                "confusion_matrix": [
+                    [
+                        9468,
+                        3130
+                    ],
+                    [
+                        3360,
+                        9240
+                    ]
+                ],
+                "loss": 0.5219442550128713
+            },
+            "validation": {
+                "accuracy": 0.845,
+                "precision": 0.8194444444444444,
+                "recall": 0.885,
+                "f1_score": 0.8509615384615384,
+                "confusion_matrix": [
+                    [
+                        1127,
+                        273
+                    ],
+                    [
+                        161,
+                        1239
+                    ]
+                ],
+                "loss": 0.3640908841269889
+            },
+            "learning_rate": 0.0001,
+            "duration_seconds": 870.4033903000001
+        },
+        {
+            "epoch": 2,
+            "train": {
+                "accuracy": 0.8002619255496468,
+                "precision": 0.8074266677500609,
+                "recall": 0.7886507936507936,
+                "f1_score": 0.7979282932508932,
+                "confusion_matrix": [
+                    [
+                        10228,
+                        2370
+                    ],
+                    [
+                        2663,
+                        9937
+                    ]
+                ],
+                "loss": 0.43306633086136026
+            },
+            "validation": {
+                "accuracy": 0.8714285714285714,
+                "precision": 0.8601108033240997,
+                "recall": 0.8871428571428571,
+                "f1_score": 0.8734177215189873,
+                "confusion_matrix": [
+                    [
+                        1198,
+                        202
+                    ],
+                    [
+                        158,
+                        1242
+                    ]
+                ],
+                "loss": 0.3249903077658798
+            },
+            "learning_rate": 0.0001,
+            "duration_seconds": 714.7362636999999
+        },
+        {
+            "epoch": 3,
+            "train": {
+                "accuracy": 0.8299071354869434,
+                "precision": 0.835187872923722,
+                "recall": 0.822063492063492,
+                "f1_score": 0.8285737141028717,
+                "confusion_matrix": [
+                    [
+                        10554,
+                        2044
+                    ],
+                    [
+                        2242,
+                        10358
+                    ]
+                ],
+                "loss": 0.38144701836137357
+            },
+            "validation": {
+                "accuracy": 0.8560714285714286,
+                "precision": 0.8094351334574799,
+                "recall": 0.9314285714285714,
+                "f1_score": 0.8661574227831286,
+                "confusion_matrix": [
+                    [
+                        1093,
+                        307
+                    ],
+                    [
+                        96,
+                        1304
+                    ]
+                ],
+                "loss": 0.32647816836235244
+            },
+            "learning_rate": 0.0001,
+            "duration_seconds": 691.3656065
+        },
+        {
+            "epoch": 4,
+            "train": {
+                "accuracy": 0.8493928089530915,
+                "precision": 0.8516654684878984,
+                "recall": 0.8461904761904762,
+                "f1_score": 0.8489191448704169,
+                "confusion_matrix": [
+                    [
+                        10741,
+                        1857
+                    ],
+                    [
+                        1938,
+                        10662
+                    ]
+                ],
+                "loss": 0.3430268546637774
+            },
+            "validation": {
+                "accuracy": 0.8164285714285714,
+                "precision": 0.7466592427616926,
+                "recall": 0.9578571428571429,
+                "f1_score": 0.839173967459324,
+                "confusion_matrix": [
+                    [
+                        945,
+                        455
+                    ],
+                    [
+                        59,
+                        1341
+                    ]
+                ],
+                "loss": 0.40585164162396853
+            },
+            "learning_rate": 0.0001,
+            "duration_seconds": 683.5692924
+        },
+        {
+            "epoch": 5,
+            "train": {
+                "accuracy": 0.8677672831177078,
+                "precision": 0.8733483725427006,
+                "recall": 0.8603174603174604,
+                "f1_score": 0.8667839437070206,
+                "confusion_matrix": [
+                    [
+                        11026,
+                        1572
+                    ],
+                    [
+                        1760,
+                        10840
+                    ]
+                ],
+                "loss": 0.3109370049611662
+            },
+            "validation": {
+                "accuracy": 0.8528571428571429,
+                "precision": 0.7892271662763466,
+                "recall": 0.9628571428571429,
+                "f1_score": 0.8674388674388674,
+                "confusion_matrix": [
+                    [
+                        1040,
+                        360
+                    ],
+                    [
+                        52,
+                        1348
+                    ]
+                ],
+                "loss": 0.36677652956252654
+            },
+            "learning_rate": 5e-05,
+            "duration_seconds": 699.8473744000003
+        },
+        {
+            "epoch": 6,
+            "train": {
+                "accuracy": 0.8886022700214302,
+                "precision": 0.889259877573734,
+                "recall": 0.8877777777777778,
+                "f1_score": 0.8885182096191272,
+                "confusion_matrix": [
+                    [
+                        11205,
+                        1393
+                    ],
+                    [
+                        1414,
+                        11186
+                    ]
+                ],
+                "loss": 0.26804251225754067
+            },
+            "validation": {
+                "accuracy": 0.8546428571428571,
+                "precision": 0.7971274685816876,
+                "recall": 0.9514285714285714,
+                "f1_score": 0.8674698795180724,
+                "confusion_matrix": [
+                    [
+                        1061,
+                        339
+                    ],
+                    [
+                        68,
+                        1332
+                    ]
+                ],
+                "loss": 0.36463098570247116
+            },
+            "learning_rate": 5e-05,
+            "duration_seconds": 736.4030588000005
+        }
+    ]
+}

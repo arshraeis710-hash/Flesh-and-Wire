@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111211">
+  <meta name="description" content="Flesh and Wire — an image-origin analysis workstation.">
+  <title>Flesh and Wire — Image Forensics</title>
+  <link rel="preload" href="assets/flesh_and_wire_background.png" as="image" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient-scene" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#top" aria-label="Flesh and Wire home">
+        <span class="wordmark-main">FLESH <i>&amp;</i> WIRE</span>
+        <span class="wordmark-sub">IMAGE ORIGIN LABORATORY</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link is-active" href="#intake" data-nav="intake"><span>01</span> EXAMINATION</a>
+        <a class="nav-link" href="#archive" data-nav="archive"><span>02</span> MODEL ARCHIVE</a>
+        <a class="nav-link" href="#method" data-nav="method"><span>03</span> METHODOLOGY</a>
+      </nav>
+
+      <div class="top-status">
+        <span class="status-led" id="engine-led"></span>
+        <span class="top-status-copy" id="engine-status">ENGINE STANDBY</span>
+        <span class="top-status-divider"></span>
+        <span class="case-reference">CASE <b>FW–001</b></span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro-row" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-rule"></span> DIGITAL EVIDENCE DIVISION <span class="eyebrow-index">/ 07 NOV 2026</span></div>
+          <h1 id="page-title">The image is only<br><em>the beginning.</em></h1>
+          <p class="intro-description">Examine the visible. Investigate the origin. Two independent neural systems inspect the same evidence for the traces left by synthetic image generation.</p>
+        </div>
+        <div class="intro-stamp" aria-label="Flesh and Wire laboratory seal">
+          <span class="stamp-ring">F&amp;W&nbsp; / &nbsp;IMAGE ANALYSIS</span>
+          <span class="stamp-mark">F<span>&amp;</span>W</span>
+          <span class="stamp-bottom">EST. MMXXVI&nbsp; · &nbsp;FIELD UNIT 09</span>
+        </div>
+      </section>
+
+      <section class="workspace" id="intake" aria-labelledby="intake-heading">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">01 / INTAKE RECORD</span>
+            <h2 id="intake-heading">Examination desk</h2>
+          </div>
+          <div class="section-meta"><span class="tiny-square"></span> LOCAL SESSION <b>UNSAVED</b></div>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="glass-panel intake-panel" aria-labelledby="evidence-heading">
+            <div class="panel-topline">
+              <div class="panel-label"><span class="panel-number">A</span><span id="evidence-heading">EVIDENCE INTAKE</span></div>
+              <span class="panel-code">FORM 09–A / IMAGE</span>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose an image or drop it here">
+              <input id="image-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+              <div class="dropzone-empty" id="dropzone-empty">
+                <div class="reticle" aria-hidden="true"><span></span><i></i><b></b></div>
+                <span class="drop-kicker">AWAITING MATERIAL</span>
+                <h3>Place evidence<br><em>within the frame.</em></h3>
+                <p>Drag an image into this area, or select a file from your device.</p>
+                <button class="outline-button choose-button" id="choose-button" type="button">SELECT IMAGE <span>↗</span></button>
+                <div class="format-line">JPG <i>·</i> PNG <i>·</i> WEBP <span>/</span> MAX 20 MB</div>
+              </div>
+
+              <div class="dropzone-preview" id="dropzone-preview" hidden>
+                <div class="preview-image-wrap">
+                  <img id="image-preview" alt="Selected evidence preview">
+                  <div class="preview-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                  <span class="preview-tag">EVIDENCE PREVIEW</span>
+                </div>
+                <div class="preview-file-row">
+                  <div class="preview-file-icon">IMG</div>
+                  <div class="preview-file-copy"><strong id="file-name">evidence-image.png</strong><span id="file-details">1600 × 1200 · PNG · 1.4 MB</span></div>
+                  <button class="icon-button" id="remove-image" type="button" aria-label="Remove selected image" title="Remove image">×</button>
+                </div>
+                <button class="text-button" id="replace-image" type="button">REPLACE EVIDENCE <span>↗</span></button>
+              </div>
+            </div>
+
+            <div class="intake-bottom">
+              <div class="privacy-note"><span class="lock-icon" aria-hidden="true">⌑</span><span>IMAGE MATERIAL IS PROCESSED LOCALLY BY THE CONNECTED ANALYSIS SERVICE.</span></div>
+              <div class="file-counter" id="file-counter">NO FILE SELECTED</div>
+            </div>
+          </section>
+
+          <aside class="glass-panel protocol-panel" aria-labelledby="protocol-heading">
+            <div class="panel-topline">
+              <div class="panel-label"><span class="panel-number">B</span><span id="protocol-heading">ANALYSIS PROTOCOL</span></div>
+              <span class="panel-code">METHOD / 02</span>
+            </div>
+
+            <div class="protocol-intro">
+              <h3>Select<br><em>examination method.</em></h3>
+              <p>Choose which trained system will inspect the submitted material.</p>
+            </div>
+
+            <div class="model-options" role="radiogroup" aria-label="Select analysis model">
+              <button class="model-option is-selected" type="button" role="radio" aria-checked="true" data-model="both">
+                <span class="option-radio"><i></i></span>
+                <span class="option-copy"><strong>DUAL EXAMINATION</strong><small>Run both systems independently</small></span>
+                <span class="option-code">01 + 02</span>
+              </button>
+              <button class="model-option" type="button" role="radio" aria-checked="false" data-model="vit">
+                <span class="option-radio"><i></i></span>
+                <span class="option-copy"><strong>VISION TRANSFORMER</strong><small>ViT-B/32 · 87.5M parameters</small></span>
+                <span class="option-code">01</span>
+              </button>
+              <button class="model-option" type="button" role="radio" aria-checked="false" data-model="efficientnet">
+                <span class="option-radio"><i></i></span>
+                <span class="option-copy"><strong>EFFICIENTNET</strong><small>B0 · 4.01M parameters</small></span>
+                <span class="option-code">02</span>
+              </button>
+            </div>
+
+            <div class="protocol-divider"></div>
+            <div class="protocol-details">
+              <div><span>CLASSIFICATION</span><b>BINARY / 02 CLASSES</b></div>
+              <div><span>INPUT CHANNEL</span><b>RGB / 224 × 224</b></div>
+              <div><span>INFERENCE DEVICE</span><b id="device-value">AUTO-DETECT</b></div>
+            </div>
+
+            <div class="action-stack">
+              <button class="primary-button" id="analyze-button" type="button" disabled>
+                <span class="button-main-label">INITIATE ANALYSIS</span><span class="button-arrow">↗</span>
+              </button>
+              <button class="secondary-button" id="clear-button" type="button">CLEAR CASE</button>
+            </div>
+            <p class="backend-hint" id="backend-hint"><span class="hint-dot"></span> CONNECTING TO LOCAL ANALYSIS SERVICE…</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="results-section" id="results-section" aria-labelledby="results-heading" hidden>
+        <div class="section-heading results-heading">
+          <div><span class="section-kicker">02 / EXAMINATION FINDINGS</span><h2 id="results-heading">Analysis record</h2></div>
+          <div class="section-meta" id="results-reference">CASE FW–001 <b>/ RESULT</b></div>
+        </div>
+        <div class="result-summary glass-panel" id="result-summary" aria-live="polite">
+          <div class="result-summary-mark" id="summary-mark">?</div>
+          <div class="result-summary-copy"><span class="section-kicker">SYSTEM CONCORDANCE</span><h3 id="summary-title">Awaiting analysis</h3><p id="summary-description">The submitted material will appear here after examination.</p></div>
+          <div class="agreement-seal" id="agreement-seal">NO<br>RESULT</div>
+        </div>
+        <div class="result-grid" id="result-grid"></div>
+        <div class="result-footnote"><span>!</span> Confidence values are model softmax scores, not calibrated probabilities or proof of image origin.</div>
+      </section>
+
+      <section class="archive-section" id="archive" aria-labelledby="archive-heading">
+        <div class="section-heading">
+          <div><span class="section-kicker">03 / SYSTEM REGISTER</span><h2 id="archive-heading">Model archive</h2></div>
+          <div class="section-meta">TRAINED SYSTEMS <b>02</b></div>
+        </div>
+        <div class="archive-grid">
+          <article class="archive-card glass-panel">
+            <div class="archive-card-head"><span class="archive-index">01</span><span class="archive-status"><i></i> CHECKPOINT PRESENT</span></div>
+            <div class="architecture-visual vit-visual" aria-hidden="true"><div class="vit-grid"></div><div class="vit-core"></div><span>PATCH / 32</span></div>
+            <div class="archive-card-body"><span class="section-kicker">TRANSFORMER ARCHITECTURE</span><h3>Vision Transformer <em>Base / Patch 32</em></h3><p>ImageNet-21k pretrained · Binary classification</p><div class="archive-specs"><span>PARAMETERS <b>≈ 87.5M</b></span><span>INPUT <b>224 × 224</b></span></div></div>
+          </article>
+          <article class="archive-card glass-panel">
+            <div class="archive-card-head"><span class="archive-index">02</span><span class="archive-status"><i></i> CHECKPOINT PRESENT</span></div>
+            <div class="architecture-visual eff-visual" aria-hidden="true"><div class="eff-rings"><i></i><i></i><i></i><i></i><b></b></div><span>CONV / B0</span></div>
+            <div class="archive-card-body"><span class="section-kicker">CONVOLUTIONAL ARCHITECTURE</span><h3>EfficientNet <em>Model B0</em></h3><p>ImageNet-1K pretrained · Binary classification</p><div class="archive-specs"><span>PARAMETERS <b>≈ 4.01M</b></span><span>INPUT <b>224 × 224</b></span></div></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="method-section" id="method" aria-labelledby="method-heading">
+        <div class="section-heading">
+          <div><span class="section-kicker">04 / FIELD NOTES</span><h2 id="method-heading">Method &amp; limitations</h2></div>
+          <div class="section-meta">READ BEFORE INTERPRETATION <b>!</b></div>
+        </div>
+        <div class="method-panel glass-panel">
+          <div class="method-lead"><span class="method-mark">F/W</span><div><span class="section-kicker">ON THE NATURE OF THIS EXAMINATION</span><h3>A signal is not<br><em>a verdict.</em></h3></div></div>
+          <div class="method-copy"><p>Flesh and Wire compares an image against patterns learned by two independently trained classifiers. Their output indicates how the submitted image resembles the examples encountered during training; it does not establish authorship, intent, or authenticity.</p><p>Performance depends on the image source and the generators represented in the training data. Edited, compressed, out-of-distribution, or newly generated images may produce unreliable results.</p><div class="method-warning"><span>!</span><span>Do not use this result as sole evidence for moderation, attribution, legal, academic, or other high-impact decisions.</span></div></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">FLESH <i>&amp;</i> WIRE <span> / IMAGE ORIGIN LABORATORY</span></div>
+      <div class="footer-center">A LOCAL ANALYSIS INTERFACE <span>·</span> FIELD UNIT 09</div>
+      <div class="footer-right">FW–001 <span>© 2026</span></div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="scan-overlay" id="scan-overlay" aria-hidden="true" hidden><div class="scan-card"><span class="scan-cross">+</span><span class="section-kicker">EXAMINATION IN PROGRESS</span><h3>Reading the trace.</h3><p id="scan-message">Initialising analysis systems…</p><div class="scan-progress"><i></i></div><span class="scan-foot">PLEASE KEEP THIS RECORD OPEN</span></div></div>
+</body>
+</html>

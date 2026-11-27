@@ -1,0 +1,119 @@
+{
+    "model_name": "vit",
+    "model_info": {
+        "name": "Vision Transformer Base Patch32",
+        "architecture": "vit_base_patch32_224.orig_in21k",
+        "parameters": "Approximately 87.5 million",
+        "input_size": 224,
+        "input_channels": 3,
+        "num_classes": 2,
+        "pretrained_dataset": "ImageNet-21k"
+    },
+    "evaluation_split": "test",
+    "total_images": 7000,
+    "class_mapping": {
+        "0": "Original",
+        "1": "AI-generated"
+    },
+    "evaluation_device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "mixed_precision": false,
+    "inference_time_seconds": 70.52614499992706,
+    "average_inference_ms_per_image": 10.07516357141815,
+    "total_evaluation_time_seconds": 205.12815369999953,
+    "peak_gpu_memory_gb": 0.3461637496948242,
+    "metrics": {
+        "accuracy": 0.9118571428571428,
+        "precision": 0.90754877014419,
+        "recall": 0.9171428571428571,
+        "f1_score": 0.9123205911610061,
+        "macro_precision": 0.9119031751385114,
+        "macro_recall": 0.9118571428571429,
+        "macro_f1_score": 0.9118546801848402,
+        "weighted_f1_score": 0.9118546801848403,
+        "balanced_accuracy": 0.9118571428571429,
+        "roc_auc": 0.9702662040816327,
+        "confusion_matrix": [
+            [
+                3173,
+                327
+            ],
+            [
+                290,
+                3210
+            ]
+        ],
+        "per_class": {
+            "Original": {
+                "precision": 0.9162575801328328,
+                "recall": 0.9065714285714286,
+                "f1_score": 0.9113887692086744,
+                "support": 3500
+            },
+            "AI-generated": {
+                "precision": 0.90754877014419,
+                "recall": 0.9171428571428571,
+                "f1_score": 0.9123205911610061,
+                "support": 3500
+            }
+        }
+    },
+    "generator_wise_performance": {
+        "Real": {
+            "generator_id": 0,
+            "total_images": 3500,
+            "accuracy": 0.9065714285714286,
+            "original_detection_rate": 0.9065714285714286,
+            "false_ai_detection_rate": 0.09342857142857143
+        },
+        "ADM": {
+            "generator_id": 1,
+            "total_images": 500,
+            "accuracy": 0.99,
+            "ai_detection_rate": 0.99,
+            "missed_ai_rate": 0.01
+        },
+        "BigGAN": {
+            "generator_id": 2,
+            "total_images": 500,
+            "accuracy": 0.992,
+            "ai_detection_rate": 0.992,
+            "missed_ai_rate": 0.008
+        },
+        "GLIDE": {
+            "generator_id": 3,
+            "total_images": 500,
+            "accuracy": 0.986,
+            "ai_detection_rate": 0.986,
+            "missed_ai_rate": 0.014
+        },
+        "Midjourney": {
+            "generator_id": 4,
+            "total_images": 500,
+            "accuracy": 0.814,
+            "ai_detection_rate": 0.814,
+            "missed_ai_rate": 0.186
+        },
+        "SD15": {
+            "generator_id": 6,
+            "total_images": 500,
+            "accuracy": 0.902,
+            "ai_detection_rate": 0.902,
+            "missed_ai_rate": 0.098
+        },
+        "VQDM": {
+            "generator_id": 7,
+            "total_images": 500,
+            "accuracy": 0.838,
+            "ai_detection_rate": 0.838,
+            "missed_ai_rate": 0.162
+        },
+        "Wukong": {
+            "generator_id": 8,
+            "total_images": 500,
+            "accuracy": 0.898,
+            "ai_detection_rate": 0.898,
+            "missed_ai_rate": 0.102
+        }
+    }
+}

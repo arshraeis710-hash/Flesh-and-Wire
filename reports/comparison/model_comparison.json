@@ -1,0 +1,436 @@
+{
+    "schema_version": 1,
+    "comparison_type": "saved_test_evaluation_reports",
+    "models": {
+        "vit": {
+            "model_name": "Vision Transformer Base Patch32",
+            "architecture": "vit_base_patch32_224.orig_in21k",
+            "parameters_description": "Approximately 87.5 million",
+            "pretrained_dataset": "ImageNet-21k"
+        },
+        "efficientnet": {
+            "model_name": "EfficientNet-B0",
+            "architecture": "torchvision.efficientnet_b0",
+            "parameters_description": "Approximately 4.01 million with binary head",
+            "pretrained_dataset": "ImageNet-1K"
+        }
+    },
+    "evaluation_compatibility": {
+        "checks": {
+            "same_evaluation_split": true,
+            "same_test_image_count": true,
+            "same_class_mapping": true
+        },
+        "same_evaluation_device": true,
+        "same_gpu_name": true,
+        "evaluation_device": "cuda",
+        "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "test_images": 7000,
+        "evaluation_split": "test",
+        "class_mapping": {
+            "0": "Original",
+            "1": "AI-generated"
+        },
+        "note": "Matching split name, image count, and class mapping do not prove that the exact same image manifest was used. This comparison assumes both reports used the project's shared test split."
+    },
+    "classification_metrics": {
+        "accuracy": {
+            "vit": 0.9118571428571428,
+            "efficientnet": 0.8397142857142857,
+            "difference_vit_minus_efficientnet": 0.07214285714285706,
+            "difference_percentage_points": 7.214285714285706,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "precision": {
+            "vit": 0.90754877014419,
+            "efficientnet": 0.8150503444621092,
+            "difference_vit_minus_efficientnet": 0.09249842568208078,
+            "difference_percentage_points": 9.249842568208077,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "recall": {
+            "vit": 0.9171428571428571,
+            "efficientnet": 0.8788571428571429,
+            "difference_vit_minus_efficientnet": 0.038285714285714256,
+            "difference_percentage_points": 3.8285714285714256,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "f1_score": {
+            "vit": 0.9123205911610061,
+            "efficientnet": 0.8457519934011548,
+            "difference_vit_minus_efficientnet": 0.06656859775985124,
+            "difference_percentage_points": 6.656859775985124,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "macro_precision": {
+            "vit": 0.9119031751385114,
+            "efficientnet": 0.8418091151944769,
+            "difference_vit_minus_efficientnet": 0.0700940599440345,
+            "difference_percentage_points": 7.00940599440345,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "macro_recall": {
+            "vit": 0.9118571428571429,
+            "efficientnet": 0.8397142857142857,
+            "difference_vit_minus_efficientnet": 0.07214285714285718,
+            "difference_percentage_points": 7.214285714285717,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "macro_f1_score": {
+            "vit": 0.9118546801848402,
+            "efficientnet": 0.8394683249789003,
+            "difference_vit_minus_efficientnet": 0.07238635520593983,
+            "difference_percentage_points": 7.238635520593983,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "weighted_f1_score": {
+            "vit": 0.9118546801848403,
+            "efficientnet": 0.8394683249789003,
+            "difference_vit_minus_efficientnet": 0.07238635520593995,
+            "difference_percentage_points": 7.238635520593995,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "balanced_accuracy": {
+            "vit": 0.9118571428571429,
+            "efficientnet": 0.8397142857142857,
+            "difference_vit_minus_efficientnet": 0.07214285714285718,
+            "difference_percentage_points": 7.214285714285717,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        },
+        "roc_auc": {
+            "vit": 0.9702662040816327,
+            "efficientnet": 0.9206695102040816,
+            "difference_vit_minus_efficientnet": 0.04959669387755106,
+            "difference_percentage_points": 4.959669387755106,
+            "winner": "vit",
+            "direction": "higher_is_better"
+        }
+    },
+    "confusion_matrices": {
+        "layout": "[[TN, FP], [FN, TP]]",
+        "vit": [
+            [
+                3173,
+                327
+            ],
+            [
+                290,
+                3210
+            ]
+        ],
+        "efficientnet": [
+            [
+                2802,
+                698
+            ],
+            [
+                424,
+                3076
+            ]
+        ]
+    },
+    "per_class_metrics": {
+        "vit": {
+            "Original": {
+                "precision": 0.9162575801328328,
+                "recall": 0.9065714285714286,
+                "f1_score": 0.9113887692086744,
+                "support": 3500
+            },
+            "AI-generated": {
+                "precision": 0.90754877014419,
+                "recall": 0.9171428571428571,
+                "f1_score": 0.9123205911610061,
+                "support": 3500
+            }
+        },
+        "efficientnet": {
+            "Original": {
+                "precision": 0.8685678859268444,
+                "recall": 0.8005714285714286,
+                "f1_score": 0.8331846565566459,
+                "support": 3500
+            },
+            "AI-generated": {
+                "precision": 0.8150503444621092,
+                "recall": 0.8788571428571429,
+                "f1_score": 0.8457519934011548,
+                "support": 3500
+            }
+        }
+    },
+    "generator_wise_comparison": {
+        "ADM": {
+            "comparison_available": true,
+            "rate_name": "ai_detection_rate",
+            "vit": {
+                "generator_id": 1,
+                "total_images": 500,
+                "accuracy": 0.99,
+                "ai_detection_rate": 0.99,
+                "missed_ai_rate": 0.01
+            },
+            "efficientnet": {
+                "generator_id": 1,
+                "total_images": 500,
+                "accuracy": 0.742,
+                "ai_detection_rate": 0.742,
+                "missed_ai_rate": 0.258
+            },
+            "detection_rate_comparison": {
+                "vit": 0.99,
+                "efficientnet": 0.742,
+                "difference_vit_minus_efficientnet": 0.248,
+                "difference_percentage_points": 24.8,
+                "winner": "vit",
+                "direction": "higher_is_better"
+            }
+        },
+        "BigGAN": {
+            "comparison_available": true,
+            "rate_name": "ai_detection_rate",
+            "vit": {
+                "generator_id": 2,
+                "total_images": 500,
+                "accuracy": 0.992,
+                "ai_detection_rate": 0.992,
+                "missed_ai_rate": 0.008
+            },
+            "efficientnet": {
+                "generator_id": 2,
+                "total_images": 500,
+                "accuracy": 0.996,
+                "ai_detection_rate": 0.996,
+                "missed_ai_rate": 0.004
+            },
+            "detection_rate_comparison": {
+                "vit": 0.992,
+                "efficientnet": 0.996,
+                "difference_vit_minus_efficientnet": -0.0040000000000000036,
+                "difference_percentage_points": -0.40000000000000036,
+                "winner": "efficientnet",
+                "direction": "higher_is_better"
+            }
+        },
+        "GLIDE": {
+            "comparison_available": true,
+            "rate_name": "ai_detection_rate",
+            "vit": {
+                "generator_id": 3,
+                "total_images": 500,
+                "accuracy": 0.986,
+                "ai_detection_rate": 0.986,
+                "missed_ai_rate": 0.014
+            },
+            "efficientnet": {
+                "generator_id": 3,
+                "total_images": 500,
+                "accuracy": 0.98,
+                "ai_detection_rate": 0.98,
+                "missed_ai_rate": 0.02
+            },
+            "detection_rate_comparison": {
+                "vit": 0.986,
+                "efficientnet": 0.98,
+                "difference_vit_minus_efficientnet": 0.006000000000000005,
+                "difference_percentage_points": 0.6000000000000005,
+                "winner": "vit",
+                "direction": "higher_is_better"
+            }
+        },
+        "Midjourney": {
+            "comparison_available": true,
+            "rate_name": "ai_detection_rate",
+            "vit": {
+                "generator_id": 4,
+                "total_images": 500,
+                "accuracy": 0.814,
+                "ai_detection_rate": 0.814,
+                "missed_ai_rate": 0.186
+            },
+            "efficientnet": {
+                "generator_id": 4,
+                "total_images": 500,
+                "accuracy": 0.86,
+                "ai_detection_rate": 0.86,
+                "missed_ai_rate": 0.14
+            },
+            "detection_rate_comparison": {
+                "vit": 0.814,
+                "efficientnet": 0.86,
+                "difference_vit_minus_efficientnet": -0.04600000000000004,
+                "difference_percentage_points": -4.600000000000004,
+                "winner": "efficientnet",
+                "direction": "higher_is_better"
+            }
+        },
+        "Real": {
+            "comparison_available": true,
+            "rate_name": "original_detection_rate",
+            "vit": {
+                "generator_id": 0,
+                "total_images": 3500,
+                "accuracy": 0.9065714285714286,
+                "original_detection_rate": 0.9065714285714286,
+                "false_ai_detection_rate": 0.09342857142857143
+            },
+            "efficientnet": {
+                "generator_id": 0,
+                "total_images": 3500,
+                "accuracy": 0.8005714285714286,
+                "original_detection_rate": 0.8005714285714286,
+                "false_ai_detection_rate": 0.19942857142857143
+            },
+            "detection_rate_comparison": {
+                "vit": 0.9065714285714286,
+                "efficientnet": 0.8005714285714286,
+                "difference_vit_minus_efficientnet": 0.10599999999999998,
+                "difference_percentage_points": 10.599999999999998,
+                "winner": "vit",
+                "direction": "higher_is_better"
+            }
+        },
+        "SD15": {
+            "comparison_available": true,
+            "rate_name": "ai_detection_rate",
+            "vit": {
+                "generator_id": 6,
+                "total_images": 500,
+                "accuracy": 0.902,
+                "ai_detection_rate": 0.902,
+                "missed_ai_rate": 0.098
+            },
+            "efficientnet": {
+                "generator_id": 6,
+                "total_images": 500,
+                "accuracy": 0.874,
+                "ai_detection_rate": 0.874,
+                "missed_ai_rate": 0.126
+            },
+            "detection_rate_comparison": {
+                "vit": 0.902,
+                "efficientnet": 0.874,
+                "difference_vit_minus_efficientnet": 0.028000000000000025,
+                "difference_percentage_points": 2.8000000000000025,
+                "winner": "vit",
+                "direction": "higher_is_better"
+            }
+        },
+        "VQDM": {
+            "comparison_available": true,
+            "rate_name": "ai_detection_rate",
+            "vit": {
+                "generator_id": 7,
+                "total_images": 500,
+                "accuracy": 0.838,
+                "ai_detection_rate": 0.838,
+                "missed_ai_rate": 0.162
+            },
+            "efficientnet": {
+                "generator_id": 7,
+                "total_images": 500,
+                "accuracy": 0.832,
+                "ai_detection_rate": 0.832,
+                "missed_ai_rate": 0.168
+            },
+            "detection_rate_comparison": {
+                "vit": 0.838,
+                "efficientnet": 0.832,
+                "difference_vit_minus_efficientnet": 0.006000000000000005,
+                "difference_percentage_points": 0.6000000000000005,
+                "winner": "vit",
+                "direction": "higher_is_better"
+            }
+        },
+        "Wukong": {
+            "comparison_available": true,
+            "rate_name": "ai_detection_rate",
+            "vit": {
+                "generator_id": 8,
+                "total_images": 500,
+                "accuracy": 0.898,
+                "ai_detection_rate": 0.898,
+                "missed_ai_rate": 0.102
+            },
+            "efficientnet": {
+                "generator_id": 8,
+                "total_images": 500,
+                "accuracy": 0.868,
+                "ai_detection_rate": 0.868,
+                "missed_ai_rate": 0.132
+            },
+            "detection_rate_comparison": {
+                "vit": 0.898,
+                "efficientnet": 0.868,
+                "difference_vit_minus_efficientnet": 0.030000000000000027,
+                "difference_percentage_points": 3.0000000000000027,
+                "winner": "vit",
+                "direction": "higher_is_better"
+            }
+        }
+    },
+    "computational_comparison": {
+        "benchmark_status": "indicative_not_fully_controlled",
+        "settings_recorded": {
+            "batch_size": false,
+            "num_workers": false,
+            "mixed_precision": true
+        },
+        "settings": {
+            "vit": {
+                "batch_size": null,
+                "num_workers": null,
+                "mixed_precision": false
+            },
+            "efficientnet": {
+                "batch_size": null,
+                "num_workers": null,
+                "mixed_precision": false
+            }
+        },
+        "average_inference_ms_per_image": {
+            "vit": 10.07516357141815,
+            "efficientnet": 3.234211357143977,
+            "measured_speed_ratio_vit_over_efficientnet": 3.115184030617958,
+            "measured_faster_model": "efficientnet"
+        },
+        "peak_gpu_memory_gb": {
+            "vit": 0.3461637496948242,
+            "efficientnet": 0.18857288360595703,
+            "measured_memory_ratio_vit_over_efficientnet": 1.8357026899910485
+        },
+        "total_evaluation_time_seconds": {
+            "vit": 205.12815369999953,
+            "efficientnet": 76.37986760000058
+        },
+        "estimated_parameter_count": {
+            "vit": 87500000,
+            "efficientnet": 4010000,
+            "vit_to_efficientnet_ratio": 21.820448877805486,
+            "note": "Estimated from model_info parameter descriptions; these are not measured checkpoint file sizes."
+        },
+        "inference_timing_scope": "The evaluator's timed interval includes image and label transfer to the device, model forward pass, probability/prediction calculation, and CUDA synchronization. It excludes DataLoader waiting and image loading/preprocessing time.",
+        "caveats": [
+            "Batch size and/or DataLoader worker count were not saved in the evaluation reports, so the benchmark settings cannot be verified from the reports alone. The evaluator defaults used for these runs were batch size 4 for ViT and 16 for EfficientNet, with 0 workers. Runtime and peak memory should therefore be treated as indicative, not as a same-batch test."
+        ]
+    },
+    "summary": {
+        "classification_leader_by_macro_f1": "vit",
+        "classification_metric_wins": {
+            "vit": 10,
+            "efficientnet": 0
+        },
+        "interpretation": "The classification leader is selected using macro F1-score. Runtime and memory observations are reported separately and must be interpreted with the benchmark caveats.",
+        "training_time_included": false,
+        "training_time_note": "Training duration is not present in the supplied test evaluation reports and is therefore not inferred here."
+    }
+}
